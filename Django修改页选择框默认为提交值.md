@@ -19,15 +19,7 @@ def get_changeform_initial_data(self, request):
 	Get the initial form data.
 	Unless overridden, this populates from the GET params.
 	"""
-	initial = dict(request.GET.items())
-	for k in initial:
-		try:
-			f = self.model._meta.get_field(k)
-		except FieldDoesNotExist:
-			continue
-		# We have to special-case M2Ms as a list of comma-separated PKs.
-		if isinstance(f, models.ManyToManyField):
-			initial[k] = initial[k].split(",")
+	initial = super(ResourcesAdmin, self).get_changeform_initial_data(request)
 	print('in get_changeform_initial_data')
 	if '_changelist_filters' in request.GET:
 		v = initial['_changelist_filters']
